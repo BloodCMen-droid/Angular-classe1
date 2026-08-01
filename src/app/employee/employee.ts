@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { ServiceEmployee } from '../services/service-employee';
 
 @Component({
@@ -8,12 +8,17 @@ import { ServiceEmployee } from '../services/service-employee';
   styleUrl: './employee.css',
 })
 export class Employee {
-
   private employeeService = inject(ServiceEmployee);
+  employee = signal<any[]>([]);
+ 
+  
 
-  ngOnInit() {
-    this.employeeService.listarEmployees().subscribe((empleados) => {
-      console.log(empleados);
+  ngOnInit(): void{
+    this.employeeService.listarEmployees().subscribe({
+      next:(empleados: any) => {
+        console.log('Empleados recibidos:', empleados);
+        this.employee.set(empleados);
+      }
     });
   }
 }

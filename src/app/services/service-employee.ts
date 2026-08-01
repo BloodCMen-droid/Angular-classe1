@@ -10,7 +10,7 @@ export class ServiceEmployee {
   private http = inject(HttpClient);
 
   listarEmployees() {
-    return this.http.get('http://localhost:8090/api/employee/resumeEmpl');
+    return this.http.get('http://localhost:8090/api/employee/listAllEmpl');
   }
 
 }
